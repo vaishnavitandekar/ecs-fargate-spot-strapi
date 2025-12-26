@@ -143,6 +143,10 @@ resource "aws_cloudwatch_log_group" "ecs" {
   }
 }
 
+resource "aws_sns_topic" "ecs_alerts" {
+  name = "vaishnavi-strapi-ecs-alerts"
+}
+
 resource "aws_cloudwatch_metric_alarm" "ecs_high_cpu" {
   alarm_name          = "strapi-high-cpu-vaishnavi"
   comparison_operator = "GreaterThanThreshold"
