@@ -13,3 +13,8 @@ data "aws_subnets" "public" {
     values = ["true"]
   }
 }
+
+data "aws_subnet" "public" {
+  for_each = toset(data.aws_subnets.public.ids)
+  id       = each.value
+}

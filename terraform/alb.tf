@@ -3,12 +3,13 @@ resource "aws_lb" "this" {
   load_balancer_type = "application"
   internal           = false
   security_groups    = [aws_security_group.alb_sg.id]
-  subnets            = data.aws_subnets.public.ids
+  subnets            = local.alb_subnets
 
   tags = {
     Name = "strapi-alb-vaishnavi"
   }
 }
+
 
 resource "aws_lb_target_group" "this" {
   name        = "strapi-tg-vaishnavi"
