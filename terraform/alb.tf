@@ -4,7 +4,6 @@ resource "aws_lb" "this" {
   internal           = false
   security_groups    = [aws_security_group.alb_sg.id]
   subnets            = local.alb_subnets
-
   tags = {
     Name = "strapi-alb-vaishnavi"
   }
